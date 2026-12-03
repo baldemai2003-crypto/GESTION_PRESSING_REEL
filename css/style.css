@@ -1,0 +1,124 @@
+
+input, button {
+    padding: 12px;
+    margin: 8px 4px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+input {
+    max-width: 100%;
+}
+
+button {
+    background: #123c35;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+button:hover {
+    background: #1c6657;
+}
+
+.danger {
+    background: #c0392b;
+}
+
+.card {
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.success {
+    color: green;
+    margin: 15px 0;
+}
+
+.error {
+    color: red;
+    margin: 15px 0;
+}
+
+.inline-form {
+    display: inline;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Formulaires */
+form {
+    margin-top: 15px;
+}
+
+label {
+    display: block;
+    margin: 12px 5px 5px;
+    font-weight: bold;
+}
+
+select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin: 8px 4px;
+    max-width: 100%;
+}
+
+/* Titres */
+h2 {
+    color: #123c35;
+    margin-bottom: 15px;
+}
+
+/* Tableau */
+table {
+    min-width: 700px;
+}
+
+/* Adaptation aux téléphones */
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    input, select {
+        width: 100%;
+        margin: 8px 0;
+    }
+}
