@@ -1,0 +1,46 @@
+
+name: CI - Gestion Pressing
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  verification:
+    name: Vérification PHP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+
+      - name: Vérifier la syntaxe PHP
+        run: |
+          find . -path './.git' -prune -o -name '*.php' -type f -print0 | xargs -0 -n1 php -l
+
+      - name: Vérifier les fichiers JSON
+        run: |
+          for file in data/*.json; do
+            php -r '
+              json_decode(file_get_contents($argv[1]));
+              if (json_last_error() !== JSON_ERROR_NONE) {
+                fwrite(STDERR, "JSON invalide : " . $argv[1] . PHP_EOL);
+                exit(1);
+              }
+            ' "$file"
+          done
+
+      - name: Construire l'image Docker
+        run: docker build -t gestion-pressing .
